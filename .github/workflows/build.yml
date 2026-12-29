@@ -125,7 +125,7 @@ jobs:
                           <category android:name="android.intent.category.DEFAULT" />
                           <category android:name="android.intent.category.BROWSABLE" />
                           <data android:scheme="http" />
-                          <data android:scheme="https" />
+                          <data:scheme="https" />
                       </intent-filter>
                   </activity>
               </application>
@@ -248,3 +248,4 @@ jobs:
               private final String HOME_URL = "https://duckduckgo.com";
 
               private final ActivityResultLauncher<Intent> fileChooserLauncher =
+                  registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
