@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>صراع السماء 3D - معركة المقاتلات</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <div id="menu-overlay" class="overlay">
+    <div class="menu-panel">
+      <h1>صراع السماء 3D</h1>
+      <p class="subtitle">معارك جوية ثلاثية الأبعاد — الفريق الأزرق ضد الفريق الأحمر</p>
+
+      <div class="section-group">
+        <label>اختر الطائرة المقاتلة:</label>
+        <div class="options-grid" id="aircraft-options">
+          <button class="option-btn active" data-aircraft="su57">
+            <strong>سوخوي Su-57</strong>
+            <span>توازن ومناورة فائقة</span>
+          </button>
+          <button class="option-btn" data-aircraft="f22">
+            <strong>إف-22 رابتور</strong>
+            <span>سرعة وصواريخ ثقيلة</span>
+          </button>
+          <button class="option-btn" data-aircraft="mig29">
+            <strong>ميغ-29</strong>
+            <span>خفيفة ورشاش سريع</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-group">
+        <label>طور اللعب:</label>
+        <div class="options-grid" id="mode-options">
+          <button class="option-btn active" data-mode="tdm">
+            <strong>صراع الفرق</strong>
+            <span>تدمير مقاتلات العدو</span>
+          </button>
+          <button class="option-btn" data-mode="strike">
+            <strong>هجوم القواعد</strong>
+            <span>تدمير السفن والرادارات</span>
+          </button>
+          <button class="option-btn" data-mode="survival">
+            <strong>البقاء</strong>
+            <span>موجات متتالية</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-group">
+        <label>المرحلة / البيئة:</label>
+        <div class="options-grid" id="stage-options">
+          <button class="option-btn active" data-stage="ocean">
+            <strong>المحيط والجزر</strong>
+            <span>انعكاسات مائية كاملة</span>
+          </button>
+          <button class="option-btn" data-stage="desert">
+            <strong>الصحراء والجبال</strong>
+            <span>أشعة شمس ساطعة</span>
+          </button>
+          <button class="option-btn" data-stage="sunset">
+            <strong>غروب المدينة</strong>
+            <span>إضاءة درامية متوهجة</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-group inline-row">
+        <label for="graphics-select">جودة الرسوميات:</label>
+        <select id="graphics-select">
+          <option value="high" selected>فائقة (Bloom + انعكاسات + أشعة حجمية)</option>
+          <option value="medium">متوسطة (أداء سريع للهواتف)</option>
+        </select>
+      </div>
+
+      <button id="start-btn" class="primary-btn">ابدأ المعركة الجوية</button>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="score-box blue">
+        <span>الفريق الأزرق</span>
+        <strong id="blue-score">0</strong>
+      </div>
+      <div class="status-box">
+        <div id="stage-badge">المحيط والجزر</div>
+        <div class="hp-bar-wrap">
+          <div id="player-hp-bar" class="hp-bar"></div>
+        </div>
+        <span id="player-hp-text">الدرع: 100%</span>
+      </div>
+      <div class="score-box red">
+        <span>الفريق الأحمر</span>
+        <strong id="red-score">0</strong>
+      </div>
+    </div>
+
+    <div class="hud-top-actions">
+      <button id="sound-toggle" class="icon-btn" title="الصوت">🔊</button>
+      <button id="pause-menu-btn" class="icon-btn" title="القائمة">☰</button>
+    </div>
+
+    <canvas id="radar-canvas" width="120" height="120"></canvas>
+
+    <div id="joystick-zone">
+      <div id="joystick-base">
+        <div id="joystick-stick"></div>
+      </div>
+    </div>
+
+    <div id="action-buttons">
+      <button id="boost-btn" class="ctrl-btn boost">تسارع 🔥</button>
+      <button id="missile-btn" class="ctrl-btn missile">صاروخ 🚀</button>
+      <button id="fire-btn" class="ctrl-btn fire">رشاش 🔫</button>
+    </div>
+  </div>
+
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="menu-panel compact">
+      <h2 id="gameover-title">انتهت المعركة</h2>
+      <p id="gameover-summary">النقاط: 0</p>
+      <button id="restart-btn" class="primary-btn">إعادة اللعب</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
